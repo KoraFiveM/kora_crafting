@@ -49,7 +49,7 @@ local function craftable(src, station, recipeId)
 
     local missing = {}
     for _, entry in ipairs(recipe.give) do
-        if not exports['qb-inventory']:HasItem(src, entry.item, entry.amount) then
+        if not Kora.bridge.hasItem(src, entry.item, entry.amount) then
             missing[#missing + 1] = ('%dx %s'):format(entry.amount, itemLabel(shared, entry.item))
         end
     end
@@ -62,8 +62,8 @@ local function takeItems(src, give)
     local taken = {}
     for _, entry in ipairs(give) do
         if not entry.keep then
-            if not exports['qb-inventory']:RemoveItem(src, entry.item, entry.amount) then
-                for _, back in ipairs(taken) do exports['qb-inventory']:AddItem(src, back.item, back.amount) end
+            if not Kora.bridge.removeItem(src, entry.item, entry.amount) then
+                for _, back in ipairs(taken) do Kora.bridge.addItem(src, back.item, back.amount) end
                 return false
             end
             taken[#taken + 1] = entry
@@ -106,7 +106,7 @@ Kora.callback.register('kora_crafting:menu', function(src, stationId, key)
 
             for _, material in ipairs(recipe.give) do
                 local info = itemEntry(shared, material.item)
-                local has = exports['qb-inventory']:HasItem(src, material.item, material.amount) and true or false
+                local has = Kora.bridge.hasItem(src, material.item, material.amount) and true or false
                 if not has then entry.missing = true end
                 entry.give[#entry.give + 1] = {
                     item = material.item,
@@ -186,8 +186,8 @@ Kora.callback.register('kora_crafting:finish', function(src)
     local took, taken = takeItems(src, recipe.give)
     if not took then return false, Kora.lang('error.take_materials') end
 
-    if not exports['qb-inventory']:AddItem(src, recipe.receive.item, recipe.receive.amount) then
-        for _, back in ipairs(taken) do exports['qb-inventory']:AddItem(src, back.item, back.amount) end
+    if not Kora.bridge.addItem(src, recipe.receive.item, recipe.receive.amount) then
+        for _, back in ipairs(taken) do Kora.bridge.addItem(src, back.item, back.amount) end
         return false, Kora.lang('error.inventory_full')
     end
 
