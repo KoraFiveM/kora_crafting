@@ -1,5 +1,5 @@
 Kora.versioncheck.check(
-    'https://raw.githubusercontent.com/KoraFiveM/kora_crafting/dev/fxmanifest.lua',
-    'https://raw.githubusercontent.com/KoraFiveM/kora_crafting/dev/patchnotes.md'
+    'https://raw.githubusercontent.com/KoraFiveM/kora_crafting/main/fxmanifest.lua',
+    'https://raw.githubusercontent.com/KoraFiveM/kora_crafting/main/patchnotes.md'
 )
 
