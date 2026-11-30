@@ -27,13 +27,13 @@
       "fxmanifest.lua"
     ],
     "test": [
-      "test/schema.lua"
+      ".workspace/test/schema.lua"
     ]
   },
   "exclude": [
     ".git/*",
     ".github/*",
-    ".standards/*",
+    ".workspace/standards/*",
     "node_modules/*",
     "**/node_modules/*",
     "vendor/*",

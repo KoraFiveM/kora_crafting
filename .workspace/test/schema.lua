@@ -1,4 +1,4 @@
--- Run from the resource directory: lua test/schema.lua
+-- Run from the resource directory: lua .workspace/test/schema.lua
 Kora = { sql = { NULL = '\0kora_sql:null\0' } }
 dofile('server/schema.lua')
 
