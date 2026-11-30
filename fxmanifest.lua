@@ -1,13 +1,15 @@
 fx_version 'cerulean'
+name 'kora_crafting'
 game 'gta5'
 lua54 'yes'
 description 'Crafting stations and recipes, built and edited in game'
 author 'Kora'
-version '0.2.2'
+version '1.0.0'
 
 dependency 'kora_lib'
 dependency 'kora_core'
 dependency 'kora_sql'
+dependency 'kora_target'
 
 shared_scripts {
     '@kora_lib/init.lua',
