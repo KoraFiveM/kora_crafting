@@ -6,14 +6,14 @@
       "client/_functions.lua",
       "client/craft.lua",
       "client/creator.lua",
-      "fft_hooks.lua"
+      "client/fft_hooks.lua"
     ],
     "server": [
-      "kora_versioncheck.lua",
       "server/_functions.lua",
       "server/craft.lua",
       "server/creator.lua",
       "server/data.lua",
+      "server/kora_versioncheck.lua",
       "server/logs.lua",
       "server/rules.lua",
       "server/schema.lua",
@@ -47,7 +47,7 @@
     "txData/*",
     "storage/*",
     "stream/*",
-    "docs/*",
+    ".workspace/docs/*",
     "__pycache__/*",
     "modules/lookup/data/*"
   ],

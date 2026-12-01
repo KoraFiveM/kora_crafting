@@ -37,7 +37,7 @@ Crafting stations and recipes for the Kora framework, built and edited in game b
 
 Settings live in `shared/config.lua` and `shared/constants.lua`; recipes and stations are stored in the database and edited in the creator.
 
-Full documentation: [docs/](docs/index.md).
+Full documentation: [docs/](.workspace/docs/index.md).
 
 ## Licence
 

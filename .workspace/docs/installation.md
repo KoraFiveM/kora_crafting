@@ -98,7 +98,7 @@ Used at runtime but not declared as dependencies:
 
 ## Further notes
 
-- The manifest also loads `fft_hooks.lua` last in `client_scripts`. It does nothing unless the replicated convar `fft_kora_hooks` is `true`; see [Exports](./exports.md).
+- The manifest also loads `client/fft_hooks.lua` last in `client_scripts`. It does nothing unless the replicated convar `fft_kora_hooks` is `true`; see [Exports](./exports.md).
 - No items are added by this resource. Recipes can use any item in the shared item list. See [Items](./items.md).
 - If your core stores jobs and gangs differently, check `playerAccess()` in `server/_functions.lua`. See [Troubleshooting](./troubleshooting.md).
 - After installing, run `/craftCreator`, create recipes first, then a station, add the recipes and place its locations. See [Crafting Creator](./creator.md).
