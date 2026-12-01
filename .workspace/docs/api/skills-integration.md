@@ -114,7 +114,7 @@ kora_skills refuses an amount above its own `Config.maxAward`, per the README.
 
 ## Limits and related APIs
 
-If `Config.Skills.resource` is not running, or does not expose these exact export names, skill-gated recipes stay usable by everyone with `level` unset, but anyone with a `level` requirement is always refused (skills reported as unavailable). Recipes with a skill and `xp` above 0 try to award XP after a craft and simply fail silently (one warning) if that cannot be reached.
+If `Config.Skills.resource` is not running, or does not expose these exact export names, skill-gated recipes stay usable by everyone with `level` unset, but anyone with a `level` requirement is always refused (skills reported as unavailable). Recipes with a skill and `xp` above 0 try to award XP after a craft and fail silently (one warning) if that cannot be reached.
 
 ## See also
 
