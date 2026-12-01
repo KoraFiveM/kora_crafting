@@ -9,7 +9,7 @@ kora_crafting has **no public server or client exports** for normal use. Recipes
 
 ## Development-only FFT hooks (client)
 
-`fft_hooks.lua` is loaded last on the client. It does nothing unless the replicated convar `fft_kora_hooks` is `true`:
+`client/fft_hooks.lua` is loaded last on the client. It does nothing unless the replicated convar `fft_kora_hooks` is `true`:
 
 ```cfg
 setr fft_kora_hooks true
