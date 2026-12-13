@@ -23,9 +23,9 @@ Cooldowns = {
 LogKeepDays = 30
 
 Limits = {
-    recipeItems = 20,      -- different materials in one recipe
-    recipeAmount = 1000,   -- amount of one material, or made
-    materialResults = 24,  -- results shown when adding materials
+    recipeItems = 20, -- different materials in one recipe
+    recipeAmount = 1000, -- amount of one material, or made
+    materialResults = 24, -- results shown when adding materials
     stationLocations = 50,
     stationRecipes = 100,
     xp = 100000,
