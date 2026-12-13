@@ -66,16 +66,14 @@ local function recipeCard(recipe)
         description = Kora.lang('player.makes', recipe.makes.amount, recipe.makes.label),
         image = recipe.makes.image,
         metadata = metadata,
-        actions = not blocked(recipe)
-                and {
-                    {
-                        id = 'craft:' .. recipe.id,
-                        label = Kora.lang('player.craft'),
-                        icon = 'Hammer',
-                        variant = 'primary',
-                    },
-                }
-            or {},
+        actions = not blocked(recipe) and {
+            {
+                id = 'craft:' .. recipe.id,
+                label = Kora.lang('player.craft'),
+                icon = 'Hammer',
+                variant = 'primary',
+            },
+        } or {},
     }
 end
 
