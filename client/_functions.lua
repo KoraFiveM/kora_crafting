@@ -1,11 +1,14 @@
-
-Stations = {}    -- id -> { id, label, targetLabel, targetIcon, locations }, kept up to date by the server
+Stations = {} -- id -> { id, label, targetLabel, targetIcon, locations }, kept up to date by the server
 Crafting = false -- true while a station menu is open or a craft is running
 
 function canUse(location)
-    if not (location.gang or location.job) then return true end
+    if not (location.gang or location.job) then
+        return true
+    end
     local player = exports.kora_core:getPlayerData()
-    if not player then return false end
+    if not player then
+        return false
+    end
     return (location.gang ~= nil and player.gang ~= nil and player.gang.name == location.gang)
         or (location.job ~= nil and player.job ~= nil and player.job.name == location.job)
         or false
@@ -29,7 +32,9 @@ end
 
 local function removeZones(ids)
     for _, id in ipairs(ids) do
-        pcall(function() exports.kora_target:removeZone(id) end)
+        pcall(function()
+            exports.kora_target:removeZone(id)
+        end)
     end
 end
 
@@ -40,7 +45,9 @@ local function clearStation(id)
     if built then
         removeZones(built.boxes)
         for _, object in ipairs(built.objects) do
-            pcall(function() Kora.entities.remove(object) end)
+            pcall(function()
+                Kora.entities.remove(object)
+            end)
         end
     end
     zones[id] = nil
@@ -49,7 +56,9 @@ end
 local function buildStation(id, entry)
     clearStation(id)
     Stations[id] = entry
-    if type(entry) ~= 'table' or type(entry.locations) ~= 'table' then return end
+    if type(entry) ~= 'table' or type(entry.locations) ~= 'table' then
+        return
+    end
 
     local built = { boxes = {}, objects = {} }
     zones[id] = built
@@ -61,12 +70,17 @@ local function buildStation(id, entry)
                 {
                     label = entry.targetLabel or Kora.lang('player.craft'),
                     icon = entry.targetIcon or 'fa-solid fa-hammer',
-                    onSelect = function() OpenCrafting(id, key) end,
-                    canInteract = function() return not Crafting and canUse(location) end,
+                    onSelect = function()
+                        OpenCrafting(id, key)
+                    end,
+                    canInteract = function()
+                        return not Crafting and canUse(location)
+                    end,
                 },
             }
             if location.object then
-                built.objects[#built.objects + 1] = createObject(location.object, vector4(c.x, c.y, c.z, c.w or 0.0), options)
+                built.objects[#built.objects + 1] =
+                    createObject(location.object, vector4(c.x, c.y, c.z, c.w or 0.0), options)
             else
                 built.boxes[#built.boxes + 1] = createBox(vector3(c.x, c.y, c.z), options)
             end
@@ -84,10 +98,16 @@ CreateThread(function()
         Kora.logging.warn('crafting.state_timed_out', 'Timed out waiting for GlobalState.Crafting')
         return
     end
-    for id, entry in pairs(all.stations or {}) do buildStation(id, entry) end
+    for id, entry in pairs(all.stations or {}) do
+        buildStation(id, entry)
+    end
 end)
 
 AddEventHandler('onResourceStop', function(res)
-    if res ~= GetCurrentResourceName() then return end
-    for id in pairs(zones) do clearStation(id) end
+    if res ~= GetCurrentResourceName() then
+        return
+    end
+    for id in pairs(zones) do
+        clearStation(id)
+    end
 end)
