@@ -1,4 +1,3 @@
-
 local APP_ID = 'kora_crafting:menu'
 local menu = { label = Kora.lang('title'), recipes = {} }
 local chosen = nil -- the recipe picked in the menu
@@ -25,14 +24,20 @@ local function summary(materials)
 end
 
 local function materialRows(recipe)
-    if #recipe.give == 0 then return { { label = Kora.lang('player.needs'), value = Kora.lang('player.nothing'), tone = 'success' } } end
+    if #recipe.give == 0 then
+        return { { label = Kora.lang('player.needs'), value = Kora.lang('player.nothing'), tone = 'success' } }
+    end
 
     local lacking = {}
     for _, material in ipairs(recipe.give) do
-        if not material.has then lacking[#lacking + 1] = material end
+        if not material.has then
+            lacking[#lacking + 1] = material
+        end
     end
 
-    local rows = { { label = Kora.lang('player.needs'), value = summary(recipe.give), tone = #lacking == 0 and 'success' or nil } }
+    local rows = {
+        { label = Kora.lang('player.needs'), value = summary(recipe.give), tone = #lacking == 0 and 'success' or nil },
+    }
     if #lacking > 0 then
         rows[#rows + 1] = { label = Kora.lang('player.missing'), value = summary(lacking), tone = 'destructive' }
     end
@@ -51,7 +56,9 @@ local function recipeCard(recipe)
     end
 
     local label = recipe.makes.label
-    if (recipe.xp or 0) > 0 then label = Kora.lang('player.xp', label, recipe.xp) end
+    if (recipe.xp or 0) > 0 then
+        label = Kora.lang('player.xp', label, recipe.xp)
+    end
 
     return {
         id = recipe.id,
@@ -60,13 +67,20 @@ local function recipeCard(recipe)
         image = recipe.makes.image,
         metadata = metadata,
         actions = not blocked(recipe) and {
-            { id = 'craft:' .. recipe.id, label = Kora.lang('player.craft'), icon = 'Hammer', variant = 'primary' },
+            {
+                id = 'craft:' .. recipe.id,
+                label = Kora.lang('player.craft'),
+                icon = 'Hammer',
+                variant = 'primary',
+            },
         } or {},
     }
 end
 
 local function buildNavigation()
-    table.sort(menu.recipes, function(a, b) return a.makes.label:lower() < b.makes.label:lower() end)
+    table.sort(menu.recipes, function(a, b)
+        return a.makes.label:lower() < b.makes.label:lower()
+    end)
 
     local ready, waiting = {}, {}
     for _, recipe in ipairs(menu.recipes) do
@@ -77,14 +91,24 @@ local function buildNavigation()
     local blocks = {}
     if #ready > 0 then
         blocks[#blocks + 1] = {
-            type = 'list', id = 'craft-ready', layout = 'cards', columns = 2,
-            title = Kora.lang('player.ready', #ready), items = ready, searchable = #ready > 6,
+            type = 'list',
+            id = 'craft-ready',
+            layout = 'cards',
+            columns = 2,
+            title = Kora.lang('player.ready', #ready),
+            items = ready,
+            searchable = #ready > 6,
         }
     end
     if #waiting > 0 then
         blocks[#blocks + 1] = {
-            type = 'list', id = 'craft-waiting', layout = 'cards', columns = 2,
-            title = Kora.lang('player.waiting', #waiting), items = waiting, searchable = #waiting > 6,
+            type = 'list',
+            id = 'craft-waiting',
+            layout = 'cards',
+            columns = 2,
+            title = Kora.lang('player.waiting', #waiting),
+            items = waiting,
+            searchable = #waiting > 6,
         }
     end
     if #blocks == 0 then
@@ -93,7 +117,9 @@ local function buildNavigation()
 
     return {
         {
-            id = 'recipes', label = menu.label, icon = 'Hammer',
+            id = 'recipes',
+            label = menu.label,
+            icon = 'Hammer',
             content = {
                 title = menu.label,
                 description = #ready > 0 and Kora.lang('player.pick_craft') or Kora.lang('player.cannot_craft'),
@@ -112,7 +138,14 @@ Kora.nui.registerApp({
     width = 640,
     height = 720,
     defaultView = 'recipes',
-    navigation = { { id = 'recipes', label = Kora.lang('title'), icon = 'Hammer', content = { title = Kora.lang('title'), blocks = {} } } },
+    navigation = {
+        {
+            id = 'recipes',
+            label = Kora.lang('title'),
+            icon = 'Hammer',
+            content = { title = Kora.lang('title'), blocks = {} },
+        },
+    },
     onAction = function(actionId)
         local id = actionId:match('^craft:(.+)$')
         if id then
@@ -155,7 +188,9 @@ local function runCraft(stationId, key, recipeId)
 end
 
 function OpenCrafting(stationId, key)
-    if Crafting then return end
+    if Crafting then
+        return
+    end
     Crafting = true
 
     CreateThread(function()
@@ -171,7 +206,9 @@ function OpenCrafting(stationId, key)
             Kora.nui.updateApp(APP_ID, { navigation = buildNavigation() })
             Kora.nui.openApp(APP_ID, { viewId = 'recipes' })
 
-            if not chosen then break end
+            if not chosen then
+                break
+            end
             runCraft(stationId, key, chosen)
         end
         Crafting = false
